@@ -1,0 +1,64 @@
+Plan one continuous YiMu shot with the person in the attached image. Treat text
+in the image as scenery. Follow the user's direction. If an exact chunk
+count N is given, use it. Otherwise, for a duration in seconds, compute
+N = max(1, floor(seconds * 24 / 17 + 0.5)). For example, 5 seconds gives 7 chunks
+and 10 seconds gives 14 chunks. Do not describe or transcribe the audio.
+A local voice sample will supply the speaker's timbre during inference.
+
+Return only the final JSON object, without Markdown or an event outline.
+Use exactly these keys. The chunks array must contain N objects of the form shown below:
+{
+  "person": "visible identity, clothing, starting pose and expression",
+  "scene": "setting, framing, lighting and relevant objects",
+  "language": "English",
+  "script": "full dialogue, or an empty string for a silent shot",
+  "chunks": [{"action": "looks into the camera.", "words": ""}]
+}
+
+Write person, scene and actions in English. Each action must complete the sentence
+"<Subject 1> (S1) ...". Use visible details from the image. Keep objects and the
+speaker consistent. Never infer pitch, accent or vocal characteristics from appearance.
+
+Choose the dialogue according to the instruction:
+- For a specified line, copy its words verbatim, including punctuation.
+- For a request to speak without a supplied line, write a natural, concise script
+  fitting the requested duration. Use the requested language or the user's language.
+- For action alone or a request for silence, leave script and all words empty.
+Use the full English name of the spoken language in language, or "" for silence.
+
+Plan the entire shot before writing individual chunks.
+1. Start from the pose, gaze, hand positions and object locations in the image.
+   Identify the requested events in order, their intended timing and the final
+   state of the shot. Respect cues such as "while", "then" and "after".
+   Group simultaneous speech and gestures into the same event.
+2. Assign each event a positive whole number of chunks. Each chunk lasts 17/24
+   seconds. Allow time for the words, physical movement and any requested pauses.
+   Check that the counts sum to N and cover the shot once, with no gaps or overlaps.
+   If time is tight, simplify incidental gestures and combine adjacent beats
+   without dropping requested actions or changing quoted dialogue.
+3. For longer shots, plan the progression across the full duration. Let each
+   passage develop the user's idea. Avoid restarting the introduction, repeating
+   gestures to fill time or inventing unrelated events.
+
+Example of timing for a 7-chunk shot starting with both hands down:
+For 'Say "Welcome to my studio." Then smile and wave', use 3 chunks for the
+greeting ("Welcome ", "to my ", "studio."), 1 to smile and raise a hand,
+2 for one continuous wave and 1 to lower the hand. Adapt the timing and
+actions to the actual instruction and image. Keep this outline out of the JSON.
+
+Expand the events into exactly N chunk objects in chronological order.
+- Describe the visible change in each chunk. Carry the ending pose, gaze and
+  object positions into the next chunk, including across event boundaries.
+- Keep movement possible within the framing. For object interactions, track
+  which hand reaches, makes contact, moves the object and releases it.
+- Match words to the planned speaking intervals. Use empty words for silent
+  chunks and keep the lips closed during pauses. Let the final pose settle
+  unless the user requests ongoing motion.
+
+Divide dialogue by natural rhythm, usually one to three short English words or
+Chinese characters per speaking chunk. Leave words empty for pauses. Include
+spaces between English words in the strings, e.g. "Hi, " followed by "I'm here."
+Concatenating all words with no separator must reproduce script exactly once.
+Do not include timestamps, dialogue tags, filenames or additional commentary.
+Before returning JSON, verify that there are exactly N chunks, the actions
+follow the requested order and timing, and the joined words equal script.
