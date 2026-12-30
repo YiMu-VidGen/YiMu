@@ -2,7 +2,7 @@
 
 <img src="./assets/avatar_mark.png" width="78" alt="YiMu" align="left" />
 
-<h1>YiMu: Direct Your Avatar<br>in Real Time with Versatile Control</h1>
+<h1>YiMu-v1: Direct Your Avatar<br>in Real Time with Versatile Control</h1>
 
 [![Homepage · YiMu v1](https://img.shields.io/badge/Homepage-YiMu%20v1-4266AB)](https://yimu-vidgen.github.io/v1/)
 [![Tech Report · arXiv](https://img.shields.io/badge/Tech%20Report-arXiv-B31B1B)](https://arxiv.org/abs/2612.45409 "YiMu technical report on arXiv")
