@@ -150,14 +150,11 @@ YiMu v1 builds on [MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3), [Pi
 ## 📝 Citation
 
 ```bibtex
-@misc{wang2026yimudirectavatarreal,
-      title={YiMu: Direct Your Avatar in Real Time with Versatile Control},
-      author={Yanghao Wang and Hongrui Wang and Dong Liang and Yiling Kuang and Bowen Dong and Rongjin Guo and Leung Ka Chun and Yunqiao Yang and Jiale Yuan and Huankang Guan and Yuyang He and Xinyu Fu and Yang Bo and Tianyu Huang and Kien T. Pham and Chenyang Lei and Suiyun Zhang and Yuhao Liu and Rui Liu and Long Chen},
-      year={2026},
-      eprint={2612.45409},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2612.45409},
+@article{wang2026yimu,
+  title={YiMu: Direct Your Avatar in Real Time with Versatile Control},
+  author={Wang, Yanghao and Wang, Hongrui and Liang, Dong and Kuang, Yiling and Dong, Bowen and Guo, Rongjin and Chun, Leung Ka and Yang, Yunqiao and Yuan, Jiale and Guan, Huankang and others},
+  journal={arXiv preprint arXiv:2612.45409},
+  year={2026}
 }
 ```
 
